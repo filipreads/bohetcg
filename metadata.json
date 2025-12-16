@@ -1,0 +1,8 @@
+{
+  "name": "Bohemia TCG Vault",
+  "description": "Prémiové tržiště s příběhem pro sběratelské karetní hry v České republice, nabízející AI analýzu karet a tržní statistiky.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
