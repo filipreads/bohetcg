@@ -365,83 +365,129 @@ const App: React.FC = () => {
 
   const renderHome = () => (
     <>
-      <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1635326444826-06c8f84991a9?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-40"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-deep-purple via-transparent to-deep-purple"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-deep-purple/90 via-deep-purple/50 to-deep-purple/90"></div>
-        
-        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto flex flex-col items-center">
-          <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold/30 bg-gold/10 backdrop-blur-md text-gold text-xs font-bold uppercase tracking-widest animate-slide-in-up">
-            <Star size={12} className="fill-gold" />
-            Největší TCG Tržiště v ČR
-          </div>
-          
-          <h1 className="text-6xl md:text-8xl font-serif text-white font-bold mb-6 tracking-tight leading-none animate-slide-in-up" style={{ animationDelay: '0.1s' }}>
-            SBÍREJTE <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-gold via-yellow-200 to-gold-dark text-glow">LEGENDY</span>
-          </h1>
-          
-          <p className="text-xl md:text-2xl text-gray-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed animate-slide-in-up" style={{ animationDelay: '0.2s' }}>
-            Bezpečný nákup a prodej vzácných karet. AI analýza cen, ověřená autenticita a bleskové doručení po celé ČR.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-slide-in-up" style={{ animationDelay: '0.3s' }}>
-            <button 
-              onClick={() => setView(ViewState.MARKETPLACE)}
-              className="group relative px-8 py-4 bg-gold text-black font-bold text-lg rounded overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                Prozkoumat karty <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
+      <section className="relative min-h-screen flex items-center overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1613771404784-3a5686aa2be3?q=80&w=2400&auto=format&fit=crop')] bg-cover bg-center opacity-35"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-deep-purple/70 to-deep-purple"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(212,175,55,0.35),transparent_35%),radial-gradient(circle_at_80%_40%,rgba(0,243,255,0.18),transparent_40%)]"></div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+          <div className="max-w-3xl">
+            <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold/30 bg-black/30 backdrop-blur-md text-gold text-xs font-bold uppercase tracking-[0.2em] animate-slide-in-up">
+              <Star size={12} className="fill-gold" />
+              Moderní TCG platforma pro Česko
+            </div>
+
+            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif text-white font-bold mb-6 leading-[0.95] animate-slide-in-up" style={{ animationDelay: '0.1s' }}>
+              Každý scroll
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-gold via-yellow-100 to-gold-dark text-glow">
+                odhalí další legendu
               </span>
-              <div className="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-500"></div>
-            </button>
-            <button 
-              onClick={() => setView(ViewState.SELL)}
-              className="px-8 py-4 border border-white/20 text-white font-bold text-lg rounded hover:bg-white/5 transition-colors backdrop-blur-sm w-full sm:w-auto flex items-center gap-2"
-            >
-              <TrendingUp size={20} /> Začít prodávat
-            </button>
+            </h1>
+
+            <p className="text-lg sm:text-xl text-gray-200 mb-10 max-w-2xl leading-relaxed animate-slide-in-up" style={{ animationDelay: '0.2s' }}>
+              BanyJany je prémiový prostor pro nákup, prodej a růst vaší sbírky.
+              Od ověřené autenticity přes živá tržní data až po komunitu sběratelů — vše na jednom místě.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 animate-slide-in-up" style={{ animationDelay: '0.3s' }}>
+              <button
+                onClick={() => setView(ViewState.MARKETPLACE)}
+                className="group px-8 py-4 bg-gold text-black font-bold rounded-lg hover:scale-[1.02] transition-all shadow-[0_0_24px_rgba(212,175,55,0.35)]"
+              >
+                <span className="flex items-center gap-2">
+                  Prozkoumat marketplace <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                </span>
+              </button>
+              <button
+                onClick={() => document.getElementById('story-section')?.scrollIntoView({ behavior: 'smooth' })}
+                className="px-8 py-4 border border-white/25 bg-black/20 backdrop-blur text-white font-bold rounded-lg hover:bg-white/10 transition-colors"
+              >
+                Spustit story scroll
+              </button>
+            </div>
           </div>
 
-          <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16 border-t border-white/5 pt-12 animate-slide-in-up" style={{ animationDelay: '0.5s' }}>
-              {[
-                { label: 'Ověřených prodejců', val: '500+' },
-                { label: 'Karet v nabídce', val: '12k+' },
-                { label: 'Spokojených sběratelů', val: '98%' },
-                { label: 'Denní transakce', val: '24h' },
-              ].map((stat, i) => (
-                <div key={i} className="flex flex-col items-center">
-                  <span className="text-3xl font-serif font-bold text-white mb-1">{stat.val}</span>
-                  <span className="text-xs text-gray-400 uppercase tracking-widest">{stat.label}</span>
-                </div>
-              ))}
+          <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 animate-slide-in-up" style={{ animationDelay: '0.45s' }}>
+            {[
+              { label: 'Aktivních sběratelů', val: '18 000+' },
+              { label: 'Karet v nabídce', val: '52 000+' },
+              { label: 'Úspěšnost doručení', val: '99.4%' },
+              { label: 'Prům. doba expedice', val: '12 h' },
+            ].map((stat, i) => (
+              <div key={i} className="p-4 lg:p-5 rounded-xl glass-panel border border-white/10">
+                <p className="text-2xl lg:text-3xl font-serif text-white font-bold">{stat.val}</p>
+                <p className="text-xs uppercase tracking-widest text-gray-400 mt-2">{stat.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="py-32 bg-deep-purple relative">
+      <section id="story-section" className="py-24 md:py-32 bg-gradient-to-b from-deep-purple to-black relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20 scroll-reveal opacity-0 translate-y-10 transition-all duration-1000">
-            <h2 className="text-gold font-serif text-lg tracking-widest uppercase mb-3">Bohemia Vault Standard</h2>
-            <h3 className="text-4xl md:text-5xl text-white font-bold">Proč nakupovat u nás?</h3>
+          <div className="text-center mb-16 scroll-reveal opacity-0 translate-y-10 transition-all duration-1000">
+            <p className="text-gold uppercase tracking-[0.25em] text-xs mb-3">Scroll storytelling</p>
+            <h2 className="text-4xl md:text-6xl font-serif text-white font-bold">Jak funguje váš sběratelský upgrade</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="space-y-6 md:space-y-8">
             {[
-              { icon: ShieldCheck, title: "100% Autenticita", desc: "Každá karta nad 1000 Kč prochází expertním ověřením pravosti před odesláním." },
-              { icon: TrendingUp, title: "Tržní Data", desc: "Sledujte vývoj cen v čase. Naše AI analyzuje trendy na globálním trhu." },
-              { icon: Truck, title: "Bezpečná Doprava", desc: "Speciální balení pro sběratelské předměty. Pojištěno na plnou hodnotu." }
-            ].map((feat, i) => (
-              <div key={i} className="group p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-gold/30 hover:bg-white/10 transition-all duration-500 scroll-reveal opacity-0 translate-y-10 delay-100">
-                <div className="w-14 h-14 bg-black rounded-xl flex items-center justify-center border border-white/10 mb-6 group-hover:border-gold group-hover:scale-110 transition-all duration-500 shadow-lg">
-                  <feat.icon className="text-white group-hover:text-gold transition-colors" size={28} />
+              { icon: Search, title: '1. Objevte skryté příležitosti', text: 'Inteligentní filtrování a doporučení podle rarity, setu i investičního potenciálu.' },
+              { icon: ShieldCheck, title: '2. Ověřte a nakupte bez stresu', text: 'Každá cenná karta prochází kontrolou. Transparentně vidíte stav, historii i hodnocení prodejce.' },
+              { icon: Truck, title: '3. Sledujte cestu k vám domů', text: 'Pojištěné doručení, živý tracking a bezpečné balení navržené pro sběratelské kusy.' },
+              { icon: Trophy, title: '4. Budujte reputaci a zisk', text: 'Prodávejte vlastní karty, sbírejte XP, zvyšujte úroveň účtu a růst hodnoty portfolia.' },
+            ].map((step, idx) => (
+              <div key={idx} className="scroll-reveal opacity-0 translate-y-10 transition-all duration-1000">
+                <div className="grid md:grid-cols-[110px_1fr] gap-5 items-start p-6 md:p-8 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-gold/40 transition-colors">
+                  <div className="w-16 h-16 rounded-2xl bg-black border border-gold/40 flex items-center justify-center text-gold">
+                    <step.icon size={30} />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-white mb-2">{step.title}</h3>
+                    <p className="text-gray-300 leading-relaxed max-w-3xl">{step.text}</p>
+                  </div>
                 </div>
-                <h4 className="text-xl font-bold text-white mb-3 font-serif">{feat.title}</h4>
-                <p className="text-gray-400 leading-relaxed group-hover:text-gray-300">
-                  {feat.desc}
-                </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 md:py-28 bg-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+            <div className="scroll-reveal opacity-0 translate-y-10 transition-all duration-1000 rounded-3xl p-8 md:p-10 bg-gradient-to-br from-gold/20 via-gold/5 to-transparent border border-gold/25">
+              <h3 className="text-3xl md:text-4xl font-serif text-white font-bold mb-4">Design, který vede k akci</h3>
+              <p className="text-gray-300 mb-8">
+                Plně responzivní rozhraní optimalizované pro mobil i desktop. Rychlé rozhodování, výrazná CTA a profesionální vizuální jazyk.
+              </p>
+              <div className="space-y-4">
+                {[
+                  'Lightning-fast UX s jasnou informační hierarchií',
+                  'Silná důvěryhodnost díky autentizaci a hodnocením',
+                  'Komunitní prvky, které drží uživatele v produktu',
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <CheckCircle size={18} className="text-gold mt-1 flex-shrink-0" />
+                    <p className="text-gray-200 text-sm">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="scroll-reveal opacity-0 translate-y-10 transition-all duration-1000 delay-100 rounded-3xl p-8 md:p-10 bg-white/[0.03] border border-white/10">
+              <p className="text-gold uppercase tracking-[0.2em] text-xs mb-3">For serious collectors</p>
+              <h3 className="text-3xl md:text-4xl font-serif text-white font-bold mb-5">Připraveno na další level vašeho brandu</h3>
+              <p className="text-gray-300 mb-7">
+                Tento redesign staví na emoci sběratelství a současně podporuje konverze. Vizuálně výrazné, ale přehledné.
+              </p>
+              <button
+                onClick={() => setView(ViewState.COMMUNITY)}
+                className="w-full sm:w-auto px-7 py-3 bg-white text-black font-bold rounded-lg hover:bg-gold transition-colors"
+              >
+                Vstoupit do komunity
+              </button>
+            </div>
           </div>
         </div>
       </section>
