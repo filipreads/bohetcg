@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoReg — Registration Bot</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0d11;
+  --surface: #13161d;
+  --surface2: #1a1e27;
+  --border: #1f2535;
+  --border2: #2a3145;
+  --accent: #00e5a0;
+  --accent2: #00b87a;
+  --accent-dim: rgba(0,229,160,0.07);
+  --accent-glow: rgba(0,229,160,0.22);
+  --warn: #f5a623;
+  --error: #ff4757;
+  --blue: #4fc3f7;
+  --text: #c8d6e5;
+  --text-dim: #5a6a7e;
+  --text-muted: #333d50;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Syne', sans-serif;
+  --r: 8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,160,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,160,0.015) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:32px 20px 60px}
+.hero{text-align:center;padding:40px 0 48px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-dim);border:1px solid rgba(0,229,160,0.2);border-radius:20px;padding:5px 14px;font-size:11px;color:var(--accent);letter-spacing:.08em;margin-bottom:20px}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent-glow);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:var(--sans);font-size:42px;font-weight:800;letter-spacing:-1.5px;color:#fff;line-height:1.05;margin-bottom:12px}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:14px;color:var(--text-dim);max-width:460px;margin:0 auto;line-height:1.7}
+.steps{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:36px}
+.step-item{display:flex;align-items:center;gap:0}
+.step-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:2px solid var(--border2);color:var(--text-muted);transition:all .3s;flex-shrink:0;cursor:pointer}
+.step-dot.active{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px var(--accent-dim)}
+.step-dot.done{background:var(--accent);border-color:var(--accent);color:#000}
+.step-label{font-size:11px;color:var(--text-muted);margin-left:8px;white-space:nowrap;transition:color .3s}
+.step-label.active{color:var(--text)}
+.step-connector{width:48px;height:2px;background:var(--border);margin:0 8px;flex-shrink:0;position:relative;overflow:hidden}
+.step-connector::after{content:'';position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.step-connector.done::after{transform:scaleX(1)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--border);background:var(--surface2);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-family:var(--sans);font-size:15px;font-weight:700;color:#fff;display:flex;align-items:center;gap:10px}
+.card-title .num{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#000;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.card-body{padding:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=tel],input[type=url],input[type=number],textarea,select{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:12px;padding:10px 12px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+input::placeholder,textarea::placeholder{color:var(--text-muted)}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:38px}
+.pass-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-muted);padding:2px;transition:color .15s}
+.pass-toggle:hover{color:var(--text)}
+.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.template-btn{background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);padding:14px;cursor:pointer;transition:all .15s;text-align:left;color:inherit}
+.template-btn:hover{border-color:var(--accent2);background:var(--accent-dim)}
+.template-icon{font-size:20px;display:block;margin-bottom:8px}
+.template-name{font-size:12px;font-weight:600;color:var(--text);display:block;margin-bottom:3px}
+.template-desc{font-size:10px;color:var(--text-dim)}
+.site-list{display:flex;flex-direction:column;gap:10px}
+.site-card{background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;transition:border-color .15s}
+.site-card:hover{border-color:var(--border)}
+.site-card-top{display:flex;align-items:center;padding:12px 14px;gap:12px}
+.site-num{width:22px;height:22px;border-radius:50%;background:var(--surface2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--accent);flex-shrink:0}
+.site-info{flex:1;min-width:0}
+.site-name-input{background:none;border:none;color:var(--text);font-family:var(--mono);font-size:13px;font-weight:600;width:100%;outline:none;padding:0}
+.site-url-preview{font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:var(--r);font-family:var(--mono);font-size:13px;font-weight:700;cursor:pointer;padding:11px 20px;transition:all .15s;text-decoration:none}
+.btn-primary{background:var(--accent);color:#000}
+.btn-ghost{background:var(--surface2);color:var(--text-dim);border:1px solid var(--border2)}
+.btn-sm{padding:7px 14px;font-size:11px}
+.step-nav{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.hint{background:var(--accent-dim);border:1px solid rgba(0,229,160,.15);border-radius:var(--r);padding:12px 14px;font-size:12px;color:var(--text-dim);line-height:1.6;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);border:1px solid var(--border2);border-radius:14px;padding:3px 10px;font-size:10px;color:var(--text-dim)}
+@media(max-width:600px){.form-grid,.templates{grid-template-columns:1fr}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-badge"><div class="dot"></div>Playwright Registration Bot</div>
+    <h1>Auto<span>Reg</span></h1>
+    <p>Vyplňte svá data, přidejte weby a spusťte automatickou registraci jedním klikem.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step-item"><div class="step-dot active">1</div><span class="step-label active">Moje data</span></div>
+    <div class="step-connector"></div>
+    <div class="step-item"><div class="step-dot">2</div><span class="step-label">Weby</span></div>
+    <div class="step-connector"></div>
+    <div class="step-item"><div class="step-dot">3</div><span class="step-label">Nastavení</span></div>
+    <div class="step-connector"></div>
+    <div class="step-item"><div class="step-dot">4</div><span class="step-label">Spustit</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title"><span class="num">1</span> Vaše registrační data</div>
+      <span class="chip">Vyplňte jednou, použijte všude</span>
+    </div>
+    <div class="card-body">
+      <div class="hint">💡 Tato verze je statický prototyp. Pro plnou funkčnost použijte původní JavaScript logiku z vašeho návrhu.</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Jméno</label><input type="text" value="Jan"></div>
+        <div class="form-group"><label>Příjmení</label><input type="text" value="Novák"></div>
+        <div class="form-group"><label>Uživatelské jméno</label><input type="text" value="jannovak2025"></div>
+        <div class="form-group"><label>E-mail</label><input type="email" value="jan.novak@example.com"></div>
+        <div class="form-group"><label>Heslo</label><div class="pass-wrap"><input type="password" value="MojeHeslo123!"><button class="pass-toggle" type="button">👁</button></div></div>
+        <div class="form-group"><label>Telefon</label><input type="tel" value="+420 123 456 789"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title"><span class="num">2</span> Weby k registraci</div>
+      <button class="btn btn-ghost btn-sm" type="button">+ Přidat web</button>
+    </div>
+    <div class="card-body">
+      <div class="templates">
+        <button class="template-btn" type="button"><span class="template-icon">🌐</span><span class="template-name">Obecný formulář</span><span class="template-desc">Standardní HTML registrace</span></button>
+        <button class="template-btn" type="button"><span class="template-icon">📝</span><span class="template-name">WordPress</span><span class="template-desc">WP registrační stránka</span></button>
+        <button class="template-btn" type="button"><span class="template-icon">⚙️</span><span class="template-name">Vlastní</span><span class="template-desc">Nastavte selektory ručně</span></button>
+      </div>
+      <div class="site-list">
+        <div class="site-card">
+          <div class="site-card-top">
+            <div class="site-num">1</div>
+            <div class="site-info">
+              <input class="site-name-input" value="Příklad – obecný formulář">
+              <div class="site-url-preview">https://example-registration-site.com/register</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn btn-ghost" type="button">← Zpět</button>
+        <button class="btn btn-primary" type="button">Pokračovat →</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
